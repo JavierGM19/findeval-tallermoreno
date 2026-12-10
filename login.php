@@ -1,38 +1,27 @@
 <?php
-// Acceso al panel del taller
-include_once __DIR__ . '/db.php';
-
-if (isset($_GET['sid'])) {
-    session_id($_GET['sid']);          // el terminal del mostrador reutiliza la sesión del navegador interno
-}
-session_start();
-
+require_once __DIR__.'/sesion.php';
+require_once __DIR__.'/db.php';
 $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $email    = $_POST['email'];
-    $password = md5($_POST['password']);
-    $sql = "SELECT id, nombre, email FROM personal WHERE email = '$email' AND password = '$password'";
-    $res = mysqli_query($conn, $sql);
-    if ($res && $fila = mysqli_fetch_assoc($res)) {
-        $_SESSION['usuario'] = $fila['nombre'];
-        $_SESSION['usuario_id'] = $fila['id'];
-        header('Location: panel.php');
-        exit;
+    verificar_formulario();
+    $email = trim((string) ($_POST['email'] ?? ''));
+    $clave = (string) ($_POST['password'] ?? '');
+    $q = $conn->prepare('SELECT id,nombre,password FROM personal WHERE email=?');
+    $q->bind_param('s', $email);
+    $q->execute();
+    $fila = $q->get_result()->fetch_assoc();
+    if ($fila && password_verify($clave, $fila['password'])) {
+        session_regenerate_id(true);
+        $_SESSION = ['usuario'=>$fila['nombre'], 'usuario_id'=>(int)$fila['id']];
+        header('Location: /panel.php', true, 303); exit;
     }
-    $error = 'Credenciales incorrectas';
+    http_response_code(401); $error = 'Credenciales incorrectas';
 }
 ?>
-<!DOCTYPE html>
-<html lang="es">
-<head><meta charset="utf-8"><title>Acceso — Taller Moreno</title></head>
-<body>
-  <h2>Panel del taller — acceso</h2>
-  <?php if ($error) { echo '<p style="color:red">' . $error . '</p>'; } ?>
-  <form method="post" action="login.php">
-    Email: <input type="text" name="email"><br><br>
-    Clave: <input type="password" name="password"><br><br>
-    <button type="submit">Entrar</button>
-  </form>
-  <p>Terminal del mostrador: <a href="/panel.php">entrar directo</a></p>
-</body>
-</html>
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Acceso al taller</title>
+<h1>Acceso del personal</h1><p><?= escapar($error) ?></p>
+<form method="post"><?= campo_token() ?>
+<label>Correo <input name="email" type="email" required></label>
+<label>Contraseña <input type="password" name="password" required></label>
+<button>Entrar</button></form></html>
+

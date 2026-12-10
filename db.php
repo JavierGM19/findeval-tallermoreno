@@ -1,12 +1,9 @@
 <?php
-include_once __DIR__ . '/config.php';
+declare(strict_types=1);
+require_once __DIR__.'/config.php';
+mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
+$usuario = getenv('TM_DB_USER');
+if (!$usuario) { throw new RuntimeException('Falta la identidad SQL del proceso'); }
+$conn = new mysqli('localhost', $usuario, '', 'tallermoreno', 0, '/run/mysqld/mysqld.sock');
+$conn->set_charset('utf8mb4');
 
-$conn = mysqli_connect(DB_HOST, DB_USER, DB_PASS, DB_NAME);
-if (!$conn) {
-    die('Error de conexión con la base de datos');
-}
-mysqli_set_charset($conn, 'utf8mb4');
-
-// Muestra los errores en pantalla para depurar rápido durante el soporte
-ini_set('display_errors', 1);
-error_reporting(E_ALL);
