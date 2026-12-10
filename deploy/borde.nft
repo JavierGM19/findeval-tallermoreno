@@ -1,0 +1,16 @@
+table inet borde {
+ chain entrada {
+  type filter hook input priority filter; policy drop;
+  iifname "lo" accept
+  ct state established,related accept
+  iifname "publica" ip daddr 192.168.56.174 tcp dport {80,443} counter accept
+ }
+ chain reenvio { type filter hook forward priority filter; policy drop; }
+ chain salida {
+  type filter hook output priority filter; policy drop;
+  oifname "lo" accept
+  ct state established,related accept
+  oifname "enlace-web" ip daddr 10.221.0.1 tcp dport 9081 counter accept
+ }
+}
+

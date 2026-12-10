@@ -9,7 +9,7 @@
 Aplicación interna de **Taller Moreno S.L.** (taller mecánico de Getafe): los clientes piden cita
 previa y el personal del taller gestiona citas, notas, presupuestos y fotos de los vehículos.
 Es un **monolito PHP típico de hace 10 años**: formularios que recargan la página, sesiones del
-propio PHP y base de datos única. Sin framework, sin API y sin tests (así están las cosas en el negocio).
+propio PHP y base de datos única. La versión original carecía de un framework, una API independiente y pruebas. Esta entrega añade pruebas del backend.
 
 ## Stack
 
@@ -19,35 +19,7 @@ propio PHP y base de datos única. Sin framework, sin API y sin tests (así est�
 | Servidor | Apache (XAMPP local, Apache en Ubuntu cuando se despliegue) |
 | Base de datos | MariaDB / MySQL 8 |
 
-## Puesta en marcha (entorno de desarrollo)
+## Versión del laboratorio
+La web pública acepta solicitudes de cita. El personal confirma el acceso en la pasarela HTTPS y después inicia sesión en el panel para gestionar citas, notas, presupuestos y fotografías.
 
-```powershell
-# 1. XAMPP con Apache + MySQL arrancados
-# 2. Importar la base de datos:
-C:\xampp\mysql\bin\mysql.exe -u root < setup.sql
-# 3. Copiar la carpeta a htdocs:
-Copy-Item -Recurse "<ruta\de\este\repo>" "C:\xampp\htdocs\tallermoreno"
-# 4. Entrar en http://localhost/tallermoreno/login.php
-```
-
-Usuarios del panel: `jefe@tallermoreno.es` / `123456` y `mecanico@tallermoreno.es` / `taller2026`.
-
-## Superficie de la aplicación
-
-| Método | Ruta | Descripción |
-|---|---|---|
-| GET/POST | `/login.php?sid=` | Acceso al panel (el terminal del mostrador reutiliza sesiones) |
-| GET | `/panel.php` | Citas de la semana, cambio de estado, notas |
-| POST | `/panel.php` | Cambiar estado de cita · Añadir nota a cita |
-| GET | `/presupuesto.php?f=` | Descargar presupuesto generado |
-| GET/POST | `/subir.php` | Guardar la foto del vehículo |
-| GET | `/info.php` | Estado del servidor (para el soporte) |
-| GET | `/tarifas.php` | Módulo de tarifas (lo usa panel.php) |
-
-## Notas técnicas
-
-- La aplicación NO incluye tests, docker-compose ni scripts de despliegue: eso lo decide cada
-  equipo como parte del trabajo (realismo: tal y como está la empresa).
-- La carpeta `presupuestos/` contiene los presupuestos en texto plano; `uploads/` se crea al usar
-  la subida de fotos.
-- `deploy/` no existe: en la corrección se pide cómo lo habéis desplegado y bastionado.
+La guía de instalación se encuentra en [deploy/README.md](deploy/README.md). La base de datos se inicializa desde setup.sql con datos ficticios. El despliegue crea las claves del aula de forma aleatoria. Las pruebas unitarias y de integración se ejecutan con `sudo bash tests/ejecutar.sh` dentro de la VM.

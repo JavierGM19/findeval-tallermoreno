@@ -1,0 +1,21 @@
+flush ruleset
+table inet taller {
+ chain entrada {
+  type filter hook input priority filter; policy drop;
+  iifname "lo" accept
+  ct state invalid drop
+  ct state established,related accept
+  iifname "salida" udp sport 67 udp dport 68 accept
+  iifname "gestion" ip saddr 192.168.28.1 ip daddr 192.168.28.174 tcp dport {22,443} counter accept
+  iifname "enlace-app" ip saddr 10.221.0.2 ip daddr 10.221.0.1 tcp dport 9081 counter accept
+ }
+ chain reenvio { type filter hook forward priority filter; policy drop; }
+ chain salida {
+  type filter hook output priority filter; policy drop;
+  oifname "lo" accept
+  ct state established,related accept
+  oifname "salida" udp dport {53,67,123} accept
+  oifname "salida" tcp dport {53,80,443} accept
+ }
+}
+

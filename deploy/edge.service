@@ -1,0 +1,24 @@
+[Unit]
+Description=Apache público sin acceso al socket SQL ni al panel
+Requires=taller-red.service
+After=taller-red.service apache2.service
+[Service]
+User=tmborde
+Group=tmborde
+NetworkNamespacePath=/run/netns/taller-edge
+RuntimeDirectory=taller-edge
+LogsDirectory=taller-edge
+ExecStart=/usr/sbin/apache2 -f /etc/taller-edge/apache.conf -DFOREGROUND
+ExecReload=/bin/kill -USR1 $MAINPID
+Restart=on-failure
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateDevices=yes
+CapabilityBoundingSet=
+RestrictNamespaces=yes
+InaccessiblePaths=/run/mysqld /run/php /etc/taller /srv/taller /var/lib/taller /var/lib/mysql /run/dbus
+[Install]
+WantedBy=multi-user.target
+
