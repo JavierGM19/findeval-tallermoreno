@@ -52,6 +52,8 @@ a2ensite taller >/dev/null
 install -d /etc/systemd/system/apache2.service.d
 printf '[Unit]\nRequires=taller-red.service\nAfter=taller-red.service php8.2-fpm.service\n' >/etc/systemd/system/apache2.service.d/red.conf
 printf 'ListenAddress 192.168.28.174\nPasswordAuthentication no\nKbdInteractiveAuthentication no\nPermitRootLogin no\nAllowUsers gestor@192.168.28.1\nAllowTcpForwarding no\nX11Forwarding no\n' >/etc/ssh/sshd_config.d/01-taller.conf
+install -d /etc/systemd/system/ssh.service.d
+printf '[Unit]\nWants=network-online.target\nAfter=network-online.target\n' >/etc/systemd/system/ssh.service.d/red.conf
 sshd -t
 nft -c -f /etc/nftables.conf
 systemctl daemon-reload

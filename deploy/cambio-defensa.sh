@@ -7,6 +7,6 @@ case "${1:-}" in
  reanudar) : >"$ruta" ;;
  *) echo 'Uso: sudo bash deploy/cambio-defensa.sh pausar|reanudar';exit 2 ;;
 esac
-/usr/sbin/apache2 -t -f /etc/taller-edge/apache.conf
+ip netns exec taller-edge /usr/sbin/apache2 -t -f /etc/taller-edge/apache.conf
 systemctl reload taller-edge
 
