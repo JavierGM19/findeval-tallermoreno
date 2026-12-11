@@ -1,0 +1,36 @@
+# Auditoría del backend de Taller Moreno
+**Autor de la práctica:** Javier González Mejías. **Entorno:** copia de aula con datos de demostración. **Revisión original:** `c8d87622dc74deb9a3974217784137227eb42886`. **Rama de trabajo:** `codex/despliegue-seguro`.
+
+## Alcance y método
+Se revisaron los formularios PHP, el manejo de sesiones, las consultas, las subidas y descargas, las cuentas SQL y las dos entradas de Apache. Se siguió cada dato desde su origen hasta la operación que lo consume. La columna de impacto explica qué podría conseguirse si se cumplen las condiciones descritas. La evidencia original procede del código. La verificación posterior combina pruebas de regresión, acceso normal y casos rechazados. No se ejecutó una explotación sobre la versión vulnerable.
+
+La severidad es cualitativa. Alta significa que el defecto puede afectar a cuentas, datos de otras personas o control de acceso. Media significa que el impacto depende de una exposición adicional o se limita principalmente a disponibilidad de información de soporte. No se asigna CVE a código propio sin una referencia publicada.
+
+## Hallazgos sobre la versión original
+
+| ID y severidad | Fuente y operación de destino | Condición e impacto posible | Corrección y comprobación |
+|---|---|---|---|
+| TM-01 · Alta · CWE-89 | `login.php:14` incorpora el correo al texto SQL. `panel.php:15,22` hace lo mismo con datos de formularios en UPDATE. | La entrada de un cliente puede cambiar el significado de una consulta y afectar a la autenticación o las citas. | Consultas preparadas y parámetros separados. El panel valida el número de cita y los estados. Verificado con acceso válido e inválido, cambio de estado, nota y rechazo de un estado fuera del catálogo. |
+| TM-02 · Alta · CWE-79 | Una nota pasa del formulario a MariaDB y luego a la página del personal. `panel.php:44` la imprime sin codificar. | El navegador de otro empleado puede interpretar un texto almacenado como contenido de página. | Codificación al escribir HTML, también en nombres y campos de la tabla. El recorrido comprueba el texto con ampersand tanto en el cliente como en la nota. |
+| TM-03 · Alta · CWE-384 | `login.php:6` acepta un identificador de sesión procedente de la URL. El acceso correcto conserva la sesión anterior. | Una identidad de sesión elegida antes del acceso puede seguir siendo válida después. | Sesiones solo por cookie, modo estricto y renovación al iniciar sesión. El recorrido compara los identificadores antes y después sin publicarlos. |
+| TM-04 · Alta · CWE-916 / CWE-798 | `login.php:13` calcula MD5 y `setup.sql:32–33` crea cuentas con claves conocidas. | La información distribuida con el proyecto facilita el acceso si el operador conserva los valores de ejemplo. MD5 agrava el impacto de una lectura de los hashes. | Claves aleatorias por instalación y hash de contraseña de PHP. Se verifican el acceso con la clave local y el rechazo de credenciales incorrectas. En una instalación antigua es necesario cambiar las claves del personal al migrar. |
+| TM-05 · Alta · CWE-22 / CWE-862 | `presupuesto.php:6` construye la ruta desde el parámetro del archivo y llama a readfile sin comprobar la sesión. | Una solicitud puede intentar leer información que no corresponde a un presupuesto autorizado. | Sesión del personal obligatoria, nombre con formato cerrado y directorio fuera de la raíz web. Las pruebas verifican la descarga válida, el 404 para un nombre ajeno y la redirección al login sin sesión. |
+| TM-06 · Alta · CWE-434 | `subir.php:12` usa el nombre que envía el navegador para construir el destino. La cabecera del formulario no valida el contenido. | Un archivo inadecuado puede almacenarse con nombre controlado por el cliente. El impacto depende de la configuración del directorio y del intérprete. | Se limita el tamaño y las dimensiones, se decodifica JPEG/PNG y se vuelve a guardar como JPEG con nombre aleatorio fuera de la web. El recorrido recibe 201 para una imagen y 422 para un texto. |
+| TM-07 · Media · CWE-209 / CWE-200 | `db.php:11` activa errores en pantalla y `info.php:3` publica el diagnóstico completo de PHP. | Un visitante puede conocer detalles internos del entorno y de errores de la aplicación. | Se desactivan los mensajes PHP en las respuestas y se limita el estado a un mensaje de disponibilidad tras iniciar sesión. Se comprueba la respuesta autenticada y la ausencia del panel en la web pública. |
+| TM-08 · Alta · CWE-798 | `config.php:5,7` distribuye una contraseña SQL y un secreto fijo. | Una copia del repositorio revela los valores originales. Su efecto depende del alcance de la cuenta y de la exposición del servicio. | MariaDB utiliza la identidad Unix del proceso y no ofrece TCP. La cuenta de reservas solo inserta los campos necesarios. Se consultaron las concesiones y las escuchas reales, que figuran en las evidencias. |
+| TM-09 · Alta · CWE-352 | Los POST de cambios de estado y notas en `panel.php` no comprueban que procedan de un formulario de esa sesión. | Un navegador con sesión abierta puede enviar una orden que el empleado no pretendía autorizar. | Token de formulario para login, escrituras, fotografía y salida. En la prueba del panel, sin token se obtiene 403 y con el token de la sesión se completa la escritura. |
+
+## Incidencias funcionales
+En el código original el panel y la subida consultaban la sesión sin iniciarla en esas peticiones. Se añadió un punto común de inicio de sesión y se verificó un recorrido entre páginas. El README mencionaba solicitudes de cita, pero la revisión de origen no incluía esa pantalla. El formulario público añade una solicitud sin exponer el panel. El alta de cliente y cita comparte una transacción. En la prueba de fallo se verifica que una cita no guardada tampoco deja un cliente huérfano.
+
+## Trazabilidad
+- `0f533e0`: corrige los flujos PHP, las credenciales de origen y los formularios. Incorpora el alta pública de citas.
+- `1be845b`: separa la escritura de la cita en una función comprobable, configura la VM, los permisos, el frontal y los ensayos. La verificación de TM-08 depende también de este despliegue.
+- `2bd4e2b`: ajusta el orden de arranque de SSH y la validación del cambio de política en la red del frontal.
+
+## Cómo revisar la evidencia
+Desde la copia Git, ejecutar `python tests/revision.py c8d8762` y `python tests/revision.py`. En el original aparecen 14 líneas coincidentes para ocho familias de patrones y en el código corregido ninguna. TM-09 se revisa por flujo y por la comprobación HTTP. Estos patrones no detectan vulnerabilidades desconocidas. El ZIP incluye los resultados originales y finales, la salida de PHPUnit, el recorrido HTTP y la comprobación de red.
+
+## Riesgo pendiente
+Una avería de la VM detiene todo el taller. Una cuenta administrativa del anfitrión puede acceder al conjunto del laboratorio. El formulario público admite solicitudes repetidas y necesita límites de frecuencia y medidas contra el abuso antes de un servicio comercial. Las dos cuentas del taller comparten funciones y la pasarela de prácticas se reemplazaría por acceso individual con segundo factor. La instantánea facilita la defensa; una empresa necesitaría copias externas restauradas de prueba, supervisión y actualizaciones periódicas. No se hicieron pruebas de carga, intrusión activa ni integración con correo real.
+
