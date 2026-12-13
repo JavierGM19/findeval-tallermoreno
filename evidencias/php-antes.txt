@@ -1,0 +1,12 @@
+TM-01 login.php: 14
+TM-01 panel.php: 15, 22
+TM-02 panel.php: 44
+TM-03 login.php: 6
+TM-04 login.php: 13
+TM-04 setup.sql: 32, 33
+TM-05 presupuesto.php: 6
+TM-06 subir.php: 12
+TM-07 info.php: 3
+TM-07 db.php: 11
+TM-08 config.php: 5, 7
+Líneas coincidentes: 14. Revisión dirigida; no equivale a un análisis exhaustivo.

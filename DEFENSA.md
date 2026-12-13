@@ -7,5 +7,16 @@
 5. Para demostrar un cambio, ejecuta `sudo bash deploy/cambio-defensa.sh pausar`. La portada sigue visible y se rechazan nuevas solicitudes. Ejecuta `sudo bash deploy/cambio-defensa.sh reanudar` y vuelve a enviar el formulario.
 6. Si se pide auditoría, abre informe.md. Sigue un caso concreto, por ejemplo una nota de una cita, desde el formulario hasta la página que la muestra. Explica por qué preparar la consulta SQL y codificar el HTML resuelven problemas distintos.
 
-La instantánea «Defensa - Taller operativo» permite volver al estado de referencia. Restaurarla sustituye los cambios posteriores, incluidas las nuevas citas. Para un arranque normal basta con iniciar la VM.
+La instantánea «Defensa revisada - diciembre» incluye el parche del panel y el recorrido revisado. La instantánea anterior, «Defensa - Taller operativo», conserva el montaje previo a ese parche. Restaurarla sustituye los cambios posteriores, incluidas las nuevas citas. Para un arranque normal basta con iniciar la VM.
+
+## Cuatro imágenes para una explicación de tres minutos
+
+| Tiempo | Qué enseñar | Pregunta que responde |
+|---|---|---|
+| 0:00–0:35 | El formulario público, con una cita ficticia | ¿Qué necesitaba el cliente cuando llamó al taller? |
+| 0:35–1:15 | La misma cita en el panel y el cambio de estado | ¿Cómo sabe recepción que la solicitud quedó guardada? |
+| 1:15–2:10 | Las líneas de la prueba de red que muestran 9081 permitido y los accesos privados bloqueados | ¿Cómo se guarda algo en la base sin dar acceso directo al frontal? |
+| 2:10–3:00 | La prueba de reversión y el recuento final de clientes | Si la segunda escritura falla, ¿qué trabajo le ahorramos a recepción? |
+
+Para ensayar con alguien, pídele que elija una de las [preguntas de la revisión docente](docs/revision-docente.md) y que cambie una condición a mitad de tu respuesta. Empieza por predecir el resultado y después enséñalo en la VM.
 

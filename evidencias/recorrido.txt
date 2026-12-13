@@ -1,0 +1,41 @@
+GET   http://192.168.56.174/                          301
+OK  redirección HTTPS
+GET   https://192.168.56.174/                         200
+OK  formulario y seis cabeceras
+GET   https://192.168.56.174/login.php                404
+PUT   https://192.168.56.174/                         405
+POST  https://192.168.56.174/cita                     422
+POST  https://192.168.56.174/cita                     201
+GET   https://192.168.28.174/login.php                401
+OK  la primera barrera oculta el login PHP
+GET   https://192.168.28.174/presupuesto.php          303
+GET   https://192.168.28.174/login.php                200
+POST  https://192.168.28.174/login.php                401
+POST  https://192.168.28.174/login.php                401
+OK  PHP rechaza la contraseña errónea de un empleado existente
+GET   https://192.168.28.174/panel.php                303
+POST  https://192.168.28.174/login.php                303
+OK  identidad de sesión renovada al entrar
+GET   https://192.168.28.174/panel.php                200
+OK  la cita pública aparece con el nombre escapado
+POST  https://192.168.28.174/panel.php                403
+POST  https://192.168.28.174/panel.php                422
+POST  https://192.168.28.174/panel.php                303
+POST  https://192.168.28.174/panel.php                303
+POST  https://192.168.28.174/panel.php                404
+OK  el panel distingue una cita ausente de repetir el mismo estado
+POST  https://192.168.28.174/panel.php                303
+GET   https://192.168.28.174/panel.php                200
+OK  estado y nota guardados en la cita correcta
+GET   https://192.168.28.174/presupuesto.php          200
+OK  descarga del presupuesto previsto
+GET   https://192.168.28.174/presupuesto.php?f=desconocido.txt 404
+GET   https://192.168.28.174/subir.php                200
+POST  https://192.168.28.174/subir.php                422
+POST  https://192.168.28.174/subir.php                201
+OK  PNG aceptado y guardado confirmado por el servidor
+GET   https://192.168.28.174/info.php                 200
+OK  estado de soporte mínimo
+POST  https://192.168.28.174/salir.php                303
+GET   https://192.168.28.174/panel.php                303
+Recorrido completo. Solo se han usado datos ficticios.

@@ -1,0 +1,4 @@
+Pausa de reservas: POST /cita vacío devuelve 403.
+La portada pública devuelve 200.
+El empleado con sesión puede abrir el panel y ver los controles de citas (200).
+Tras reanudar, POST /cita vacío llega al validador y devuelve 422.

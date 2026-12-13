@@ -1,0 +1,96 @@
+Servicios
+active
+active
+active
+active
+active
+active
+active
+Interfaces exteriores e interiores
+lo               UNKNOWN        127.0.0.1/8
+salida           UP             10.0.2.15/24 metric 100
+gestion          UP             192.168.28.174/24
+enlace-app@if5   UP             10.221.0.1/30
+lo               UNKNOWN        127.0.0.1/8
+publica          UP             192.168.56.174/24
+enlace-web@if6   UP             10.221.0.2/30
+Puertos del taller en la VM
+LISTEN 0      511    192.168.28.174:443       0.0.0.0:*
+LISTEN 0      511        10.221.0.1:9081      0.0.0.0:*
+LISTEN 0      128    192.168.28.174:22        0.0.0.0:*
+Puertos del frontal
+State  Recv-Q Send-Q  Local Address:Port Peer Address:PortProcess
+LISTEN 0      511    192.168.56.174:443       0.0.0.0:*
+LISTEN 0      511    192.168.56.174:80        0.0.0.0:*
+Comprobaciones desde el mismo espacio de red del frontal
+10.221.0.1 9081 accesible
+10.221.0.1 3306 bloqueado
+192.168.28.174 443 bloqueado
+192.168.28.174 22 bloqueado
+Socket SQL y directorio del panel desde el proceso público: ambos inaccesibles
+Privilegios de base de datos
+'tmpersonal'@'localhost'	citas	estado	UPDATE
+'tmpersonal'@'localhost'	citas	observaciones	UPDATE
+'tmreservas'@'localhost'	citas	cliente_id	INSERT
+'tmreservas'@'localhost'	citas	fecha	INSERT
+'tmreservas'@'localhost'	citas	matricula	INSERT
+'tmreservas'@'localhost'	citas	observaciones	INSERT
+'tmreservas'@'localhost'	citas	tipo	INSERT
+'tmreservas'@'localhost'	clientes	email	INSERT
+'tmreservas'@'localhost'	clientes	nombre	INSERT
+'tmpersonal'@'localhost'	citas	SELECT
+'tmpersonal'@'localhost'	clientes	SELECT
+'tmpersonal'@'localhost'	personal	SELECT
+Políticas de filtrado
+table inet taller {
+	chain entrada {
+		type filter hook input priority filter; policy drop;
+		iifname "lo" accept
+		ct state invalid drop
+		ct state established,related accept
+		iifname "salida" udp sport 67 udp dport 68 accept
+		iifname "gestion" ip saddr 192.168.28.1 ip daddr 192.168.28.174 tcp dport { 22, 443 } counter packets 107 bytes 5564 accept
+		iifname "enlace-app" ip saddr 10.221.0.2 ip daddr 10.221.0.1 tcp dport 9081 counter packets 11 bytes 660 accept
+	}
+
+	chain reenvio {
+		type filter hook forward priority filter; policy drop;
+	}
+
+	chain salida {
+		type filter hook output priority filter; policy drop;
+		oifname "lo" accept
+		ct state established,related accept
+		oifname "salida" udp dport { 53, 67, 123 } accept
+		oifname "salida" tcp dport { 53, 80, 443 } accept
+	}
+}
+table inet borde {
+	chain entrada {
+		type filter hook input priority filter; policy drop;
+		iifname "lo" accept
+		ct state established,related accept
+		iifname "publica" ip daddr 192.168.56.174 tcp dport { 80, 443 } counter packets 42 bytes 2184 accept
+	}
+
+	chain reenvio {
+		type filter hook forward priority filter; policy drop;
+	}
+
+	chain salida {
+		type filter hook output priority filter; policy drop;
+		oifname "lo" accept
+		ct state established,related accept
+		oifname "enlace-web" ip daddr 10.221.0.1 tcp dport 9081 counter packets 21 bytes 1180 accept
+	}
+}
+Últimas peticiones en los registros (sin cookies ni parámetros)
+==> /var/log/taller-edge/accesos.log <==
+192.168.56.1 [11/Dec/2026:13:47:30 +0000] PUT / 405 260
+192.168.56.1 [11/Dec/2026:13:47:30 +0000] POST /cita 422 53
+192.168.56.1 [11/Dec/2026:13:47:30 +0000] POST /cita 201 163
+
+==> /var/log/apache2/taller-admin.log <==
+192.168.28.1 [11/Dec/2026:13:47:30 +0000] GET /info.php 200 35
+192.168.28.1 [11/Dec/2026:13:47:30 +0000] POST /salir.php 303 0
+192.168.28.1 [11/Dec/2026:13:47:30 +0000] GET /panel.php 303 0

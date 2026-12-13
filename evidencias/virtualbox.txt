@@ -1,0 +1,10 @@
+name="Taller Moreno - FinEval"
+memory=2048
+cpus=2
+VMState="running"
+nic1="nat"
+hostonlyadapter2="VirtualBox Host-Only Ethernet Adapter #2"
+nic2="hostonly"
+hostonlyadapter3="VirtualBox Host-Only Ethernet Adapter"
+nic3="hostonly"
+CurrentSnapshotName="Defensa revisada - diciembre"

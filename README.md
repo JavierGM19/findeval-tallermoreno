@@ -1,25 +1,44 @@
-# Taller Moreno — gestión de cita previa del taller mecánico
+# Taller Moreno · De la solicitud de cita al mostrador
 
-> **Material de laboratorio para la práctica de fin de evaluación (Módulo 5023).** Contiene
-> vulnerabilidades **deliberadas**. Ejecutar SOLO en `localhost`/redes del laboratorio.
-> Nunca desplegarlo en producción ni usarlo fuera de clase.
+Un cliente pide cita para su coche. En recepción, un empleado encuentra la solicitud, actualiza su estado y deja una nota para el mecánico. Este repositorio recoge la aplicación de aula, su despliegue en Debian 12 y las pruebas de ese recorrido. Es la opción A de *Puesta en producción segura*, preparada por Javier González Mejías.
 
-## Qué es esto
+![Formulario público de solicitud de cita en la máquina del laboratorio](evidencias/tienda.png)
 
-Aplicación interna de **Taller Moreno S.L.** (taller mecánico de Getafe): los clientes piden cita
-previa y el personal del taller gestiona citas, notas, presupuestos y fotos de los vehículos.
-Es un **monolito PHP típico de hace 10 años**: formularios que recargan la página, sesiones del
-propio PHP y base de datos única. La versión original carecía de un framework, una API independiente y pruebas. Esta entrega añade pruebas del backend.
+## Por dónde empezar
 
-## Stack
+La [memoria en PDF](docs/memoria.pdf) reúne el esquema de red, las capturas, los resultados y las incidencias principales en ocho páginas.
 
-| Pieza | Tecnología |
+| Si quieres… | Abre |
 |---|---|
-| Backend | PHP 8 (procedural, sin framework) |
-| Servidor | Apache (XAMPP local, Apache en Ubuntu cuando se despliegue) |
-| Base de datos | MariaDB / MySQL 8 |
+| Entender qué pidió el taller, cómo viaja una cita y por qué se eligió una VM | [Decisiones de diseño](docs/decisiones.md) |
+| Repetir el montaje y ubicar las dos redes de VirtualBox | [Guía de instalación](deploy/README.md) |
+| Saber qué dio problemas, qué se cambió y cómo se verificó | [Cuaderno de pruebas](docs/cuaderno-de-pruebas.md) |
+| Consultar los nueve hallazgos del código original y el alcance de sus correcciones | [Informe de auditoría](informe.md) |
+| Contrastar el trabajo con los requisitos del profesor | [Revisión docente](docs/revision-docente.md) |
+| Ensayar la demostración con la VM encendida | [Guion de defensa](DEFENSA.md) |
 
-## Versión del laboratorio
-La web pública acepta solicitudes de cita. El personal confirma el acceso en la pasarela HTTPS y después inicia sesión en el panel para gestionar citas, notas, presupuestos y fotografías.
+## El taller en dos direcciones
 
-La guía de instalación se encuentra en [deploy/README.md](deploy/README.md). La base de datos se inicializa desde setup.sql con datos ficticios. El despliegue crea las claves del aula de forma aleatoria. Las pruebas unitarias y de integración se ejecutan con `sudo bash tests/ejecutar.sh` dentro de la VM.
+| Quién entra | Dirección del laboratorio | Qué puede hacer |
+|---|---|---|
+| Cliente | `https://192.168.56.174/` | Pedir cita. HTTP redirige a HTTPS. |
+| Personal, desde el PC de gestión | `https://192.168.28.174/login.php` | Pasar la pasarela de Apache, iniciar sesión y gestionar citas, notas, presupuestos y fotografías. |
+
+Apache y PHP-FPM sirven la aplicación. MariaDB acepta conexiones por un socket local. El frontal público tiene su propia red y solo puede reenviar el alta de reservas. Las direcciones son de dos redes de aula de VirtualBox. [Interfaces y escuchas comprobadas](evidencias/red.txt)
+
+![Panel de recepción de la VM con citas ficticias](evidencias/panel.png)
+
+## Cómo comprobar que funciona
+
+Dentro de la VM, desde la raíz del proyecto:
+
+```sh
+sudo bash tests/ejecutar.sh
+sudo bash tests/red.sh
+```
+
+La primera orden ejecuta **21 casos unitarios y 3 de integración**, con **35 aserciones**. La segunda comprueba el aislamiento. Desde el PC de gestión se ejecuta aparte el recorrido HTTPS que crea una cita ficticia y la sigue hasta el panel. Las instrucciones para preparar el acceso del cliente están en la guía de instalación. [Salida de PHPUnit](evidencias/phpunit.txt) · [Recorrido HTTPS](evidencias/recorrido.txt)
+
+## Procedencia
+
+La revisión de partida es `c8d8762` del [proyecto del profesor](https://github.com/andriufit/findeval-tallermoreno). La [entrega privada](https://github.com/JavierGM19/findeval-tallermoreno) conserva ese historial. GitHub la identifica como una copia independiente. Las cuentas y certificados privados del laboratorio se generan en cada instalación.

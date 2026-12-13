@@ -1,0 +1,12 @@
+TM-01 login.php: sin coincidencia
+TM-01 panel.php: sin coincidencia
+TM-02 panel.php: sin coincidencia
+TM-03 login.php: sin coincidencia
+TM-04 login.php: sin coincidencia
+TM-04 setup.sql: sin coincidencia
+TM-05 presupuesto.php: sin coincidencia
+TM-06 subir.php: sin coincidencia
+TM-07 info.php: sin coincidencia
+TM-07 db.php: sin coincidencia
+TM-08 config.php: sin coincidencia
+Líneas coincidentes: 0. Revisión dirigida; no equivale a un análisis exhaustivo.

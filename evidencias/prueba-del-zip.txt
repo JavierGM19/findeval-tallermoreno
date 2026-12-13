@@ -1,0 +1,8 @@
+PHPUnit 9.6.7 by Sebastian Bergmann and contributors.
+
+........................                                          24 / 24 (100%)
+
+Time: 00:00.060, Memory: 4.00 MB
+
+OK (24 tests, 35 assertions)
+Aislamiento y permisos verificados desde el ZIP.

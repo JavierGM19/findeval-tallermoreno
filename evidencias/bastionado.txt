@@ -1,0 +1,18 @@
+Archivo público concreto | 200
+Directorio sin índice | 404
+Cabecera Server | Apache
+Strict-Transport-Security | max-age=86400
+X-Content-Type-Options | nosniff
+X-Frame-Options | DENY
+Content-Security-Policy | default-src 'self'; style-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'
+Referrer-Policy | no-referrer
+Permissions-Policy | camera=(), microphone=(), geolocation=()
+TRACE | 405
+PHP omite X-Powered-By | 200
+Cookie del panel | Secure, HttpOnly, SameSite=Strict
+SQL / lectura de personal por tmreservas | denegada
+Syntax OK
+Pausa: portada | 200
+Pausa: nuevas solicitudes | 403
+Syntax OK
+Reanudación: vuelve a validar el formulario vacío | 422

@@ -29,6 +29,8 @@ En el código original el panel y la subida consultaban la sesión sin iniciarla
 - `2bd4e2b`: ajusta el orden de arranque de SSH y la validación del cambio de política en la red del frontal.
 
 ## Cómo revisar la evidencia
+El cambio `c40c347` distingue un número de cita inexistente de repetir un estado ya guardado. El recorrido comprueba también el caso de un empleado existente que escribe mal la contraseña, la ausencia de sesión posterior y el acceso con la correcta. [Salida registrada](evidencias/recorrido.txt)
+
 Desde la copia Git, ejecutar `python tests/revision.py c8d8762` y `python tests/revision.py`. En el original aparecen 14 líneas coincidentes para ocho familias de patrones y en el código corregido ninguna. TM-09 se revisa por flujo y por la comprobación HTTP. Estos patrones no detectan vulnerabilidades desconocidas. El ZIP incluye los resultados originales y finales, la salida de PHPUnit, el recorrido HTTP y la comprobación de red.
 
 ## Riesgo pendiente
