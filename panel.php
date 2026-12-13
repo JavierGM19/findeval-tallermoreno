@@ -15,6 +15,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $q = $conn->prepare($sql);
     $q->bind_param('si', $valor, $id);
     $q->execute();
+    if ($q->affected_rows === 0) {
+        http_response_code(404); exit('No se ha encontrado esa cita. Comprueba el número.');
+    }
     header('Location: /panel.php', true, 303); exit;
 }
 $res = mysqli_query($conn, 'SELECT c.id, c.fecha, c.matricula, c.tipo, c.estado, c.observaciones, cl.nombre AS cliente
