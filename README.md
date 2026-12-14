@@ -6,7 +6,7 @@ Un cliente pide cita para su coche. En recepción, un empleado encuentra la soli
 
 ## Por dónde empezar
 
-La [memoria en PDF](docs/memoria.pdf) reúne el esquema de red, las capturas, los resultados y las incidencias principales en ocho páginas.
+La [memoria en PDF](docs/memoria.pdf) reúne el esquema de red, las capturas, los resultados y las incidencias principales en diez páginas. Las dos últimas recogen las [cuatro capturas originales de la consola](evidencias/consola).
 
 | Si quieres… | Abre |
 |---|---|
