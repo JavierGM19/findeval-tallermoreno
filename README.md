@@ -41,4 +41,4 @@ La primera orden ejecuta **21 casos unitarios y 3 de integración**, con **35 as
 
 ## Procedencia
 
-La revisión de partida es `c8d8762` del [proyecto del profesor](https://github.com/andriufit/findeval-tallermoreno). La [entrega privada](https://github.com/JavierGM19/findeval-tallermoreno) conserva ese historial. GitHub la identifica como una copia independiente. Las cuentas y certificados privados del laboratorio se generan en cada instalación.
+La revisión de partida es `c8d8762` del [proyecto del profesor](https://github.com/andriufit/findeval-tallermoreno). La [entrega pública](https://github.com/JavierGM19/findeval-tallermoreno) conserva ese historial. GitHub la identifica como una copia independiente. Las cuentas y certificados privados del laboratorio se generan en cada instalación.

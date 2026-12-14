@@ -14,14 +14,14 @@ Dos agentes de IA revisaron por separado el mismo material con una pregunta com�
 | 9 y 10 · Forma de despliegue y averías | [Decisiones y consecuencias](decisiones.md) | La opción A usa una VM con paquetes nativos. No hay publicación de puertos Docker que probar. Una avería de esa VM afecta a todo el taller. |
 | 11 · Suite del backend | [PHPUnit](../evidencias/phpunit.txt) y [cuaderno de pruebas](cuaderno-de-pruebas.md) | 21 casos unitarios y 3 de integración. El recorrido HTTPS es una comprobación adicional. No se midió capacidad bajo carga. |
 | 12 y 14 · Auditoría y remediación | [Nueve hallazgos con fuente, impacto y corrección](../informe.md) | Se revisó el original y se verificaron comportamientos después del parche. La explotación y su repetición pedidas en el enunciado quedan sin acreditar. |
-| 13 · Historial y fork | [Original del profesor](https://github.com/andriufit/findeval-tallermoreno) y [entrega privada](https://github.com/JavierGM19/findeval-tallermoreno) | La copia privada conserva el historial común. GitHub la clasifica como repositorio independiente. Conviene acordar con el profesor si acepta este formato y darle acceso antes de entregar. |
+| 13 · Historial y fork | [Original del profesor](https://github.com/andriufit/findeval-tallermoreno) y [entrega pública](https://github.com/JavierGM19/findeval-tallermoreno) | La copia pública conserva el historial común y se consulta por enlace. GitHub la clasifica como repositorio independiente. Queda por acordar si el profesor acepta este formato para el requisito de fork. |
 | 15 · Justificación y defensa | [Decisiones](decisiones.md), [incidencias](cuaderno-de-pruebas.md) y [guion de defensa](../DEFENSA.md) | Se distingue lo que se eligió por facilidad de operación de aquello que se midió. La exposición y los cambios delante del profesor quedan pendientes. |
 
 ## Qué cambió tras la primera lectura
 
 - **Revisor 1.** Detectó que el README mezclaba el entorno de origen con el montado y que el panel parecía guardar cambios en citas ausentes. Se corrigieron el README y el aviso al empleado. Pidió precisar el efecto de HSTS sobre una IP; se ha incluido el límite en el cuaderno y en la memoria.
 - **Revisor 2.** Encontró que el ensayo del acceso incorrecto solo usaba un correo inexistente. Se añadió el caso de empleado conocido con clave errónea y se comprobó que seguía sin acceso al panel. También se aclaró qué demuestra ejecutar las pruebas desde el ZIP sobre una VM preparada.
-- **Coincidencia.** Ambos exigían que el informe separase los indicios del original, la regresión posterior y la evidencia que falta. Las nueve filas de auditoría describen la operación, el impacto posible, el cambio y su comprobación. El formato privado y la falta de una prueba de explotación se mantienen visibles.
+- **Coincidencia.** Ambos exigían que el informe separase los indicios del original, la regresión posterior y la evidencia que falta. Las nueve filas de auditoría describen la operación, el impacto posible, el cambio y su comprobación. La relación de copia independiente y la falta de una prueba de explotación se mantienen visibles.
 
 ## Tres ejercicios para ensayar sin leer un discurso
 
