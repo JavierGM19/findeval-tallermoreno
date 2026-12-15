@@ -1,0 +1,25 @@
+Apache de gestión carga (222) /etc/apache2/conf-enabled/taller-seguridad.conf
+Apache público carga (23) /etc/taller-edge/seguridad.conf
+/etc/taller-edge/seguridad.conf coincide con deploy/seguridad.conf.
+/etc/apache2/conf-enabled/taller-seguridad.conf coincide con deploy/seguridad.conf.
+Timeout 25
+KeepAliveTimeout 3
+RequestReadTimeout header=10-20,MinRate=500 body=15,MinRate=500
+
+Público: GET / devuelve 200; Keep-Alive: timeout=3, max=100; cierre observado tras 3.00 s de inactividad.
+  Server: Apache
+  Strict-Transport-Security: max-age=86400
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Content-Security-Policy: default-src 'self'; style-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+Gestión: GET /login.php devuelve 200; Keep-Alive: timeout=3, max=100; cierre observado tras 3.00 s de inactividad.
+  Server: Apache
+  Strict-Transport-Security: max-age=86400
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Content-Security-Policy: default-src 'self'; style-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+Una conexión HTTPS normal por sitio. Este ensayo mide la espera entre solicitudes; no mide saturación ni el tiempo máximo de ejecución de PHP.
