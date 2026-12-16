@@ -18,10 +18,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     http_response_code(401); $error = 'Credenciales incorrectas';
 }
 ?>
-<!doctype html><html lang="es"><meta charset="utf-8"><title>Acceso al taller</title>
-<h1>Acceso del personal</h1><p><?= escapar($error) ?></p>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acceso al taller</title><link rel="stylesheet" href="/panel.css"></head><body>
+<div class="login-tarjeta">
+<h1>Acceso del personal</h1>
+<?php if ($error) { ?><p class="error"><?= escapar($error) ?></p><?php } ?>
 <form method="post"><?= campo_token() ?>
 <label>Correo <input name="email" type="email" required></label>
 <label>Contraseña <input type="password" name="password" required></label>
-<button>Entrar</button></form></html>
+<button class="enviar">Entrar</button></form>
+</div></body></html>
 

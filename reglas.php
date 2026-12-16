@@ -4,10 +4,22 @@ function escapar(mixed $v): string {
     return htmlspecialchars((string)$v, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 function nombre_presupuesto(mixed $nombre): bool {
-    return is_string($nombre) && preg_match('/\APRES-[0-9]{4}-[0-9]{3}\.txt\z/', $nombre) === 1;
+    return is_string($nombre) && preg_match('/\APRES-[0-9]{4}-[0-9]{3}\.pdf\z/', $nombre) === 1;
 }
 function estado_valido(mixed $estado): bool {
     return in_array($estado, ['pendiente','en_taller','listo','entregado'], true);
+}
+// Alfabeto sin 0/O ni 1/I/L: el cliente lo lee o lo copia sin confundir caracteres.
+function generar_expediente(): string {
+    $alfabeto = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+    $codigo = '';
+    for ($i = 0; $i < 6; $i++) {
+        $codigo .= $alfabeto[random_int(0, strlen($alfabeto) - 1)];
+    }
+    return 'TM-'.$codigo;
+}
+function expediente_valido(mixed $exp): bool {
+    return is_string($exp) && preg_match('/\ATM-[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}\z/', $exp) === 1;
 }
 function leer_cita(array $datos, string $hoy): ?array {
     foreach (['nombre','email','fecha','matricula','tipo'] as $k) {

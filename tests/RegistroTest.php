@@ -15,13 +15,23 @@ final class RegistroTest extends TestCase {
         return ['nombre'=>"Taller D'Olmo",'email'=>'qa@example.test','matricula'=>'3456QA','fecha'=>'2028-03-01','tipo'=>'revision'];
     }
     public function testGuardaClienteYCitaConSuEstadoInicial(): void {
-        $n=registrar_cita($this->db,$this->datos());
+        $cita=registrar_cita($this->db,$this->datos());
         $q=$this->db->prepare('SELECT nombre, estado, observaciones FROM clientes JOIN citas ON clientes.id=citas.cliente_id WHERE citas.id=?');
-        $q->bind_param('i',$n);$q->execute();
+        $q->bind_param('i',$cita['id']);$q->execute();
         self::assertSame(["Taller D'Olmo",'pendiente',''],$q->get_result()->fetch_row());
     }
-    public function testSolicitudesDistintasTienenIdPropio(): void {
-        self::assertNotSame(registrar_cita($this->db,$this->datos()), registrar_cita($this->db,$this->datos()));
+    public function testElExpedienteEsAleatorioYSirveParaConsultarLaCita(): void {
+        $cita=registrar_cita($this->db,$this->datos());
+        self::assertTrue(expediente_valido($cita['expediente']));
+        $q=$this->db->prepare('SELECT matricula FROM citas WHERE expediente=?');
+        $q->bind_param('s',$cita['expediente']);$q->execute();
+        self::assertSame('3456QA',$q->get_result()->fetch_row()[0]);
+    }
+    public function testSolicitudesDistintasTienenIdYExpedientePropios(): void {
+        $a=registrar_cita($this->db,$this->datos());
+        $b=registrar_cita($this->db,$this->datos());
+        self::assertNotSame($a['id'],$b['id']);
+        self::assertNotSame($a['expediente'],$b['expediente']);
         self::assertSame('2',$this->db->query('SELECT COUNT(*) FROM citas')->fetch_row()[0]);
     }
     public function testUnFalloDeEscrituraRevierteTambienElCliente(): void {

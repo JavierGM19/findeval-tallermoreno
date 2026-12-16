@@ -1,19 +1,23 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/reglas.php';
 // Cliente y cita deben quedar guardados juntos, incluso si falla la segunda escritura.
-function registrar_cita(mysqli $conn, array $datos): int {
+// El expediente es aleatorio (no el id) para que el cliente pueda consultar su cita
+// sin que nadie adivine la de otro probando números consecutivos.
+function registrar_cita(mysqli $conn, array $datos): array {
     $conn->begin_transaction();
     try {
         $q=$conn->prepare('INSERT INTO clientes (nombre,email) VALUES (?,?)');
         $q->bind_param('ss',$datos['nombre'],$datos['email']); $q->execute();
         $id=$conn->insert_id;
-        $q=$conn->prepare('INSERT INTO citas (fecha,cliente_id,matricula,tipo,observaciones) VALUES (?,?,?,?,?)');
+        $expediente=generar_expediente();
+        $q=$conn->prepare('INSERT INTO citas (fecha,cliente_id,matricula,tipo,observaciones,expediente) VALUES (?,?,?,?,?,?)');
         $nota='';
-        $q->bind_param('sisss',$datos['fecha'],$id,$datos['matricula'],$datos['tipo'],$nota);
+        $q->bind_param('sissss',$datos['fecha'],$id,$datos['matricula'],$datos['tipo'],$nota,$expediente);
         $q->execute();
         $cita=$conn->insert_id;
         $conn->commit();
-        return $cita;
+        return ['id'=>$cita,'expediente'=>$expediente];
     } catch (Throwable $e) {
         $conn->rollback();
         throw $e;

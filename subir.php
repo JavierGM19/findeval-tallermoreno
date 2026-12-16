@@ -25,8 +25,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 ?>
-<!doctype html><html lang="es"><meta charset="utf-8"><title>Fotos del taller</title><h1>Guardar foto</h1>
-<p><?= escapar($mensaje) ?></p><form method="post" enctype="multipart/form-data"><?= campo_token() ?>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fotos del taller</title><link rel="stylesheet" href="/panel.css"></head><body>
+<header class="cabecera"><span class="marca">Taller Moreno · Panel interno</span></header>
+<div class="envoltorio">
+<div class="tarjeta tarjeta-estrecha">
+<h2>Guardar foto</h2>
+<?php if ($mensaje) { ?><p><?= escapar($mensaje) ?></p><?php } ?>
+<form method="post" enctype="multipart/form-data"><?= campo_token() ?>
 <label>Foto del vehículo <input name="foto" type="file" accept="image/jpeg,image/png" required></label>
-<button>Guardar</button></form><a href="/panel.php">Volver a citas</a></html>
+<button class="enviar">Guardar</button></form>
+<p><a href="/panel.php">Volver a citas</a></p>
+</div></div></body></html>
 

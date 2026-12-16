@@ -40,7 +40,13 @@ pedir(publico+'/',405,'PUT')
 pedir(publico+'/cita',422,'POST',{'nombre':'A'})
 marca='Aula-'+uuid.uuid4().hex[:8]
 datos={'nombre':marca+' & Sol','email':'taller@example.test','matricula':'1234QA','tipo':'revision','fecha':str(datetime.date.today()+datetime.timedelta(days=7))}
-pedir(publico+'/cita',201,'POST',datos)
+recibo,_=pedir(publico+'/cita',201,'POST',datos)
+expediente=re.search(r'resguardo-codigo">([^<]+)<',recibo)[1]
+comprobar(re.fullmatch(r'TM-[A-Z0-9]{6}',expediente) is not None,'el expediente tiene formato aleatorio, no un id consecutivo')
+consulta,_=pedir(publico+'/consulta?exp='+expediente,200)
+comprobar('1234QA' in consulta and 'pendiente' in consulta,'la consulta pública encuentra la cita recién creada por su expediente')
+pedir(publico+'/consulta?exp=TM-9ZZZZZ',404)
+pedir(publico+'/consulta?exp=no-valido',422)
 sin,head=pedir(personal+'/login.php',401)
 comprobar('name="password"' not in sin and head.get('WWW-Authenticate','').startswith('Basic'),'la primera barrera oculta el login PHP')
 admin('/presupuesto.php',303)

@@ -1,0 +1,59 @@
+:root{
+  --verde-900:#123a2c;--verde-600:#2f7d5c;
+  --metal-100:#eef1ef;--metal-050:#ffffff;
+  --tinta:#1f2b27;--acero:#c9d1cb;--acero-claro:#e3e7e4;
+  --senal:#c1501c;--senal-bg:#fbe9e0;
+  --listo-bg:#e3f1ea;--pendiente-bg:#eef1ef;--entregado-bg:#dfe3e1;
+  --radio:3px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--metal-100);color:var(--tinta);font:16px/1.5 system-ui,Arial,sans-serif}
+.envoltorio{max-width:960px;margin:0 auto;padding:0 20px 56px}
+header.cabecera{background:var(--verde-900);color:#fff;margin:0 0 24px;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+header.cabecera .marca{font-weight:700}
+header.cabecera .usuario{font-size:14px;opacity:.9}
+
+nav.acciones-panel{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+nav.acciones-panel a,nav.acciones-panel button{display:inline-block;padding:8px 14px;border:1px solid var(--verde-900);border-radius:999px;text-decoration:none;color:var(--verde-900);font:inherit;font-weight:600;font-size:14px;background:var(--metal-050);cursor:pointer}
+nav.acciones-panel a:hover,nav.acciones-panel button:hover{background:var(--verde-900);color:#fff}
+nav.acciones-panel form{display:inline;margin:0}
+
+h2,h3{font-weight:800;letter-spacing:-.01em;color:var(--tinta)}
+.tarjeta{background:var(--metal-050);border:1px solid var(--acero);border-radius:var(--radio);padding:20px;margin-bottom:20px}
+.tarjeta-estrecha{max-width:420px}
+
+.tabla-envoltorio{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+@media (max-width:700px){table{min-width:720px}}
+thead th{position:sticky;top:0;background:var(--verde-900);color:#fff;text-align:left;padding:10px 12px;font-weight:700}
+tbody td{padding:9px 12px;border-bottom:1px solid var(--acero-claro)}
+tbody tr:nth-child(even){background:var(--metal-100)}
+tbody tr:hover{background:var(--listo-bg)}
+
+form.linea{display:flex;gap:10px;align-items:end;flex-wrap:wrap}
+form.linea label{display:grid;gap:4px;font-size:14px;font-weight:600}
+input,select,button.enviar{padding:9px;font:inherit;border:1px solid var(--acero);border-radius:var(--radio)}
+button.enviar{background:var(--verde-900);color:#fff;font-weight:700;cursor:pointer;border-color:var(--verde-900)}
+button.enviar:hover{background:var(--verde-600);border-color:var(--verde-600)}
+
+a.boton{display:inline-block;padding:9px 16px;background:var(--verde-900);color:#fff;font-weight:700;text-decoration:none;border-radius:var(--radio);border:1px solid var(--verde-900)}
+a.boton:hover{background:var(--verde-600);border-color:var(--verde-600)}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--verde-600);outline-offset:1px}
+
+/* El color de estado lo añade panel.js sobre el texto que ya manda el servidor
+   (no cambia el HTML que valida el recorrido automatizado). */
+.estado-realce{display:inline-block;padding:2px 11px;border-radius:999px;font-weight:700;font-size:13px}
+.estado-realce.pendiente{background:var(--pendiente-bg);color:var(--tinta)}
+.estado-realce.en_taller{background:var(--senal-bg);color:var(--senal)}
+.estado-realce.listo{background:var(--listo-bg);color:var(--verde-600)}
+.estado-realce.entregado{background:var(--entregado-bg);color:#3a4440}
+
+.estado-servidor{display:flex;align-items:center;gap:10px;font-size:17px}
+.punto{width:12px;height:12px;border-radius:50%;display:inline-block}
+.punto-ok{background:var(--verde-600)}
+.punto-mal{background:var(--senal)}
+
+.login-tarjeta{max-width:380px;margin:12vh auto;background:var(--metal-050);border:1px solid var(--acero);border-radius:var(--radio);padding:28px}
+.login-tarjeta form{display:grid;gap:14px}
+.login-tarjeta label{display:grid;gap:5px;font-weight:600}
+.error{color:var(--senal);font-weight:600}

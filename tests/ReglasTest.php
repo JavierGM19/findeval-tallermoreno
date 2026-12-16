@@ -35,11 +35,25 @@ final class ReglasTest extends TestCase {
         self::assertFalse(estado_valido('desconocido'));
     }
     public function testIdentificadorDePresupuesto(): void {
-        self::assertTrue(nombre_presupuesto('PRES-2026-001.txt'));
-        foreach (['otro.txt','PRES-2026-001.pdf',null,[]] as $n) self::assertFalse(nombre_presupuesto($n));
+        self::assertTrue(nombre_presupuesto('PRES-2026-001.pdf'));
+        foreach (['otro.pdf','PRES-2026-001.txt',null,[]] as $n) self::assertFalse(nombre_presupuesto($n));
     }
     public function testSalidaHtmlDeTexto(): void {
         self::assertSame('Sol &amp; Luna',escapar('Sol & Luna'));
+    }
+    public function testExpedienteTieneFormatoValidoYNoEsAdivinable(): void {
+        $vistos=[];
+        for ($i=0;$i<50;$i++) {
+            $exp=generar_expediente();
+            self::assertTrue(expediente_valido($exp));
+            self::assertArrayNotHasKey($exp,$vistos,'dos expedientes no deberían coincidir en 50 tiradas');
+            $vistos[$exp]=true;
+        }
+    }
+    public function testExpedienteRechazaFormatosInvalidos(): void {
+        foreach (['TM-7K2PQ','tm-7k2pqr','TM7K2PQR','TM-7K2PQ0',null,123] as $v) {
+            self::assertFalse(expediente_valido($v));
+        }
     }
 }
 

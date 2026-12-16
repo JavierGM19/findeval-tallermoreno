@@ -1,0 +1,9 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Consultar cita | Taller Moreno</title><link rel="stylesheet" href="/taller.css"></head><body><main>
+<header>Taller Moreno · Getafe</header>
+<nav class="pestanas"><a href="/" class="pestana">Pedir cita</a><a href="/consulta.html" class="pestana pestana-activa">Consultar cita</a></nav>
+<h1>Consulta el estado de tu cita</h1>
+<p>Escribe el número de expediente que te dimos al pedir la cita.</p>
+<form action="/consulta" method="get">
+<label>Nº de expediente<input name="exp" required pattern="TM-[A-Za-z0-9]{6}" placeholder="TM-7K2PQR" autocomplete="off"></label>
+<button>Consultar</button></form>
+</main></body></html>

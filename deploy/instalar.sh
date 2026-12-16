@@ -13,9 +13,9 @@ install -d -m 700 /root/taller-claves
 install -d -m 755 /var/lib/taller
 install -d -m 700 -o tmpersonal -g tmpersonal /var/lib/taller/fotos /var/lib/taller/sesiones
 install -m 644 publico/* /srv/taller-publico/
-install -m 644 config.php db.php login.php panel.php subir.php presupuesto.php tarifas.php salir.php info.php reglas.php sesion.php /srv/taller/personal/
-install -m 644 cita.php db.php config.php reglas.php registro.php /srv/taller/reservas/
-install -m 640 -o root -g tmpersonal presupuestos/*.txt /srv/taller/presupuestos/
+install -m 644 config.php db.php login.php panel.php subir.php presupuesto.php tarifas.php salir.php info.php reglas.php sesion.php panel.css panel.js /srv/taller/personal/
+install -m 644 cita.php consulta.php db.php config.php reglas.php registro.php tarifas.php /srv/taller/reservas/
+install -m 640 -o root -g tmpersonal presupuestos/*.pdf /srv/taller/presupuestos/
 install -m 644 deploy/seguridad.conf /etc/taller-edge/
 install -m 644 deploy/seguridad.conf /etc/apache2/conf-available/taller-seguridad.conf
 install -m 644 deploy/borde.conf /etc/taller-edge/apache.conf

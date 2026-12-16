@@ -23,7 +23,9 @@ CREATE TABLE IF NOT EXISTS citas (
   matricula VARCHAR(15) NOT NULL,
   tipo VARCHAR(20) NOT NULL,
   estado VARCHAR(20) NOT NULL DEFAULT 'pendiente',
-  observaciones TEXT
+  observaciones TEXT,
+  expediente CHAR(9) NOT NULL,
+  UNIQUE KEY uq_citas_expediente (expediente)
 );
 
 INSERT INTO clientes (nombre, email) VALUES
@@ -31,7 +33,7 @@ INSERT INTO clientes (nombre, email) VALUES
   ('Luis Arroyo', 'luis@demo.es'),
   ('Nerea Gil', 'nerea@demo.es');
 
-INSERT INTO citas (fecha, cliente_id, matricula, tipo, estado, observaciones) VALUES
-  ('2026-12-01', 1, '1234ABC', 'frenos', 'pendiente', 'Ruido al frenar. Revisar pastillas traseras.'),
-  ('2026-12-03', 2, '5678DEF', 'revision', 'pendiente', 'Viene para la revision de los 60.000 km.'),
-  ('2026-12-04', 3, '9012GHI', 'emision', 'listo', 'Aprobado a la primera.');
+INSERT INTO citas (fecha, cliente_id, matricula, tipo, estado, observaciones, expediente) VALUES
+  ('2026-12-01', 1, '1234ABC', 'frenos', 'pendiente', 'Ruido al frenar. Revisar pastillas traseras.', 'TM-7K2PQR'),
+  ('2026-12-03', 2, '5678DEF', 'revision', 'pendiente', 'Viene para la revision de los 60.000 km.', 'TM-4H9XWY'),
+  ('2026-12-04', 3, '9012GHI', 'emision', 'listo', 'Aprobado a la primera.', 'TM-9B3ZCD');

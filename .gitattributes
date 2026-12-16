@@ -4,4 +4,5 @@
 *.service text eol=lf
 *.sql text eol=lf
 *.nft text eol=lf
+*.pdf binary
 
